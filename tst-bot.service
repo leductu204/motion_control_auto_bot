@@ -1,0 +1,14 @@
+[Unit]
+Description=TST Motion Control Bot
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/path/to/tst-telegram-bot
+ExecStart=/usr/bin/python3 bot.py
+Restart=always
+RestartSec=5
+EnvironmentFile=/path/to/tst-telegram-bot/.env
+
+[Install]
+WantedBy=multi-user.target
